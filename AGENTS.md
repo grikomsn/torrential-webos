@@ -61,6 +61,12 @@ The TV is in use in a living room.
 - `ares-launch`, `ares-inspect` and `ares-install --launch` all launch the app.
 - Installing is not launching. Say which one was done.
 
+## Releases
+
+[RELEASING.md](RELEASING.md) has the steps. The workflow stops at a draft. Do not
+publish a release unless the user asks for it in the current thread, since it
+reaches people's TVs.
+
 ## Keep out of the repository
 
 Server and TV addresses, tailnet names, passwords, pairing codes and keys. Take

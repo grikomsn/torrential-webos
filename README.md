@@ -1,3 +1,5 @@
+<img src="art/icon.svg" width="64" height="64" alt="">
+
 # torrential-webos
 
 An LG webOS TV app for [torrential](https://github.com/nexxeln/torrential). It
@@ -5,30 +7,43 @@ opens the web app of a torrential server on your home network, such as
 [ha-torrential](https://github.com/grikomsn/ha-torrential), full screen and
 driven by the TV's remote.
 
-> Early version. It is tested in desktop Chrome against a torrential 0.7.1
+> Early version. It is tested in desktop Chrome against a real torrential
 > engine. It has not been run on a TV yet.
 
 ## What you need
 
 - A torrential server that the TV can reach over plain `http`, and its IP
-  address. Many TVs cannot find `.local` names.
-- A rooted LG TV with [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel)
-  that you can reach over SSH as root with a key. torrential's web app needs a
-  recent browser engine, so webOS 25 is the version to expect it to work on.
-- Node.js 22 or newer on your computer, to build and install.
-
-## Build
-
-```sh
-npm install
-npm run package
-```
-
-This makes `dist/io.github.grikomsn.torrential_<version>_all.ipk`.
+  address. A Tailscale name works too, if the TV is on your tailnet. Many TVs
+  cannot find `.local` names.
+- An LG TV with
+  [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel).
+  torrential's web app needs a recent browser engine, so webOS 25 is the version
+  to expect it to work on.
 
 ## Install
 
+### From Homebrew Channel
+
+1. In Homebrew Channel, open the settings with the gear, and choose
+   **Add repository**.
+2. Enter this address:
+
+   ```text
+   https://github.com/grikomsn/torrential-webos/releases/latest/download/apps.json
+   ```
+
+3. Go back to the list, open **torrential** and choose **Install**.
+
+Updates show up in the same place.
+
+### From your computer
+
+This needs a rooted TV that you can reach over SSH as root with a key, and
+Node.js 22 or newer.
+
 ```sh
+npm ci
+npm run package
 npm run tv:install -- 192.0.2.10
 ```
 
@@ -58,14 +73,11 @@ Back works as it does in torrential. On the home page it closes the app.
   torrential.
 - Video plays in the TV's web engine, as it would in the TV's browser.
 
-## Develop
+## Contribute
 
-- `app/` is what goes in the package: the launcher, and
-  `webOSUserScripts/userScript.js`, which webOS runs in every page the app opens.
-- `npm test` needs Docker and Google Chrome. It starts throwaway torrential
-  engines and removes them. `CHROME_PATH` tests in another Chromium.
-- The icons and splash are drawn in `art/`. After a change, run
-  `npm run art`, which needs `rsvg-convert`.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to build and test, and
+[RELEASING.md](RELEASING.md) how a release is made. Report security problems
+[privately](SECURITY.md).
 
 This is an unofficial community project, not affiliated with or endorsed by the
 torrential project or LG Electronics. Download only what you have the right to.

@@ -6,6 +6,8 @@ import { chromium } from "playwright-core";
 
 const LAUNCHER = new URL("../app/index.html", import.meta.url).href;
 const USER_SCRIPT = readFileSync(new URL("../app/webOSUserScripts/userScript.js", import.meta.url), "utf8");
+// Renovate keeps this current, so the tests say when a new torrential breaks the app.
+const ENGINE = "ghcr.io/nexxeln/torrential:0.7.1";
 const USER_AGENT =
   "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 WebAppManager";
 
@@ -63,7 +65,7 @@ const docker = (...args) => execFileSync("docker", args, { encoding: "utf8" });
 /** A throwaway torrential engine in a container. */
 export async function startEngine() {
   const name = `torrential-webos-test-${randomBytes(4).toString("hex")}`;
-  docker("run", "-d", "--rm", "--name", name, "-p", "127.0.0.1:0:47919", "ghcr.io/nexxeln/torrential");
+  docker("run", "-d", "--rm", "--name", name, "-p", "127.0.0.1:0:47919", ENGINE);
   const port = Number(docker("port", name, "47919").trim().split(":").pop());
   for (let tries = 0; ; tries++) {
     try {

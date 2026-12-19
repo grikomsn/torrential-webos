@@ -1,16 +1,25 @@
 {
   "name": "torrential-webos",
   "private": true,
+  "description": "Unofficial LG webOS TV app for torrential",
   "type": "module",
   "license": "MIT",
+  "author": "Griko Nibras",
+  "repository": "github:grikomsn/torrential-webos",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "art": "rsvg-convert -w 80 art/icon.svg -o app/icon80.png && rsvg-convert -w 130 art/icon.svg -o app/icon130.png && rsvg-convert -w 1920 art/splash.svg -o app/splash.png",
     "package": "ares-package --no-minify app --outdir dist",
+    "feed": "node scripts/feed.js",
+    "lint": "node scripts/lint.js",
     "tv:install": "node scripts/install.js",
     "test": "node --test --test-force-exit test/*.test.js"
   },
   "devDependencies": {
     "@webos-tools/cli": "3.2.6",
+    "acorn": "8.19.2",
     "playwright-core": "1.66.1"
   }
 }

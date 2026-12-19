@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.ipk
+.env*
+.DS_Store

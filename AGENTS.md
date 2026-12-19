@@ -21,7 +21,8 @@ torrential itself.
 ## Facts to build on
 
 Tested means against a torrential 0.7.1 engine in desktop Chrome with a webOS
-user agent. Nothing here has run on a TV yet.
+user agent. The owner has also used 0.1.0 on a TV with webOS 10.3.2 and reported
+that it works, without going through each fact below.
 
 - torrential's device cookie is `SameSite=Strict; HttpOnly`. A redirect from the
   `file://` launcher does not send it, so a paired TV lands on `/pair` at every

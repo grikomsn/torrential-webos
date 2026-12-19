@@ -7,8 +7,8 @@ opens the web app of a torrential server on your home network, such as
 [ha-torrential](https://github.com/grikomsn/ha-torrential), full screen and
 driven by the TV's remote.
 
-> Early version. It is tested in desktop Chrome against a real torrential
-> engine. It has not been run on a TV yet.
+> Early version. It works on an LG TV with webOS 25 (10.3.2), the only one it
+> has been tried on.
 
 ## What you need
 

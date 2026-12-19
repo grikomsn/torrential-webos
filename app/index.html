@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920">
+    <title>torrential launcher</title>
+    <link rel="stylesheet" href="launcher.css">
+  </head>
+  <body>
+    <main>
+      <img src="icon130.png" alt="" width="130" height="130">
+
+      <section id="opening" hidden>
+        <h1>Opening torrential</h1>
+        <p id="opening-address" class="address"></p>
+        <button id="change" type="button">Change address</button>
+        <p class="hint">Press OK to use another server</p>
+      </section>
+
+      <form id="form" novalidate hidden>
+        <h1>Connect to torrential</h1>
+        <label for="address">Server address, such as 192.0.2.10</label>
+        <input id="address" type="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p id="message" role="alert"></p>
+        <button id="connect" type="submit">Connect</button>
+        <p class="hint">Port 47919 is used unless you add another, such as 192.0.2.10:8080</p>
+      </form>
+    </main>
+    <script src="launcher.js"></script>
+  </body>
+</html>

@@ -38,6 +38,12 @@ user agent. Nothing here has run on a TV yet.
   torrential's home page does nothing, so the injected script must exit there,
   without taking Back from a search, a dialog or the player.
 - `GET /.well-known/torrential` answers 200 to anyone, paired or not.
+- torrential answers 403 to a request with a foreign `Origin` or a cross-site
+  `Sec-Fetch-Site`. So the launcher checks a server with a `no-cors` fetch, which
+  cannot read the answer, and cannot open an `https` address. (Tested.)
+- torrential clears a search inside the same Back press. The injected script must
+  look at the page in the capture phase, before that. (Tested.)
+- webOS 25's WebAppMgr names `webOSUserScripts/userScript.js` in its binary.
 - `.local` names may not resolve on a TV, so the launcher must take an IP address.
 - webOS web apps draw at 1920x1080. webOS 25 is Chromium 120, webOS 24 is 108.
   The launcher and the injected script should run on old engines; torrential's
